@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEGANT BIM TECHNOLOGIES</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f8f8;
+      color: #222;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .logo-button a img {
+      height: 100px;
+      cursor: pointer;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #2c2c54;
+      font-weight: bold;
+    }
+  .hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 50px 80px;
+  min-height: 600px;
+  background: linear-gradient(135deg, #4e616e, #06293d);
+  color: white;
+}
+
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  z-index: 0;
+}
+.hero-text, .hero-image {
+  position: relative;
+  z-index: 1;
+}
+
+    .hero-text h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .hero-buttons button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-right: 15px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .btn-dark {
+      background-color: #222;
+      color: white;
+    }
+    .btn-light {
+      background-color: #eef0e4;
+      color: #333;
+    }
+  .hero-image.slideshow {
+  position: relative;
+  width: 800px;
+  height: 600px; /* You can change height as needed */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-image.slideshow img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 4s ease-in-out;
+  z-index: 0;
+}
+
+.hero-image.slideshow img.active {
+  opacity: 1; /* Fully visible only when active */
+  z-index: 1;
+}
+
+
+    section {
+      padding: 60px 50px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #ddd;
+    }
+    section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .core-values {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: linear-gradient(135deg, #4e616e, #06293d);
+      color: white;
+      padding: 60px 50px;
+      border-radius: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+    .core-values::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .core-values img {
+      width: 460px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+    .mission-vision {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .mission-text,
+    .core-text,
+    .who-text,
+    .drives-text {
+      max-width: 500px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      text-align: justify;
+    }
+    .mission-text h2,
+    .core-text h2,
+    .who-text h2,
+    .drives-text h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+    .mission-text p,
+    .core-text p,
+    .who-text p,
+    .drives-text p {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    .who-we-are {
+      display: none;
+      flex-direction: column;
+      gap: 50px;
+    }
+    .about-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .about-row img {
+      width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+  .floating-quote-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #b82e2e;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999; /* ✅ this ensures it's on top of project slides/images */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #ffffff;
+      font-size: 14px;
+      border-top: 1px solid #ddd;
+    }
+
+    .contact-section {
+  display: none;
+  padding: 60px 40px;
+  background-color: #ffffff;
+  text-align: center;
+}
+.contact-section h2 {
+  font-size: 36px;
+  color: #222;
+  margin-bottom: 20px;
+}
+.contact-info {
+  font-size: 18px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+.contact-info strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 10px;
+}
+.contact-map {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+.contact-card {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+}
+.contact-card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.contact-card p {
+  font-size: 16px;
+  color: #555;
+}
+.btn-contact {
+  padding: 10px 20px;
+  background: #b82e2e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 20px;
+}
+.contact-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px 20px;
+}
+
+.contact-info, .contact-map {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  text-align: left;
+}
+.contact-map iframe {
+  width: 100%;
+  height: 350px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+
+.location-title {
+  font-family: 'Merriweather', serif;
+  font-size: 36px;
+  color: #0d1321;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.contact-info.modern-contact {
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  max-width: 480px;
+  text-align: left;
+  padding: 30px;
+  background-color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+}
+
+.location-title {
+  font-family: 'Merriweather', serif;
+  font-size: 36px;
+  color: #0d1321;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.location-header {
+  color: #b82e2e;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.location-company {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.location-address {
+  margin-bottom: 20px;
+}
+
+.location-contact .contact-person {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #000;
+}
+
+.location-contact div {
+  margin-bottom: 8px;
+}
+
+.location-contact .icon {
+  margin-right: 8px;
+  color: #b82e2e;
+  font-weight: bold;
+}
+
+/* === ABOUT‑SECTION IMAGE TWEAKS ========================= */
+/* Bigger images, no background, no drop shadow */
+#about .about-row img {
+  width: 650px;          /* ⬆️ increase or tweak as you like   */
+  max-width: 100%;       /* keeps it responsive on mobiles     */
+  border-radius: 0;      /* removes rounded corners            */
+  box-shadow: none;      /* removes the grey shadow background */
+  background: transparent; /* safety: no background fill       */
+  object-fit: cover;     /* neat cropping if aspect ratio differs */
+}
+
+/* === tighten horizontal gap in ABOUT rows (image stays 500 px) === */
+#about .about-row {
+  gap: 20px;           /* smaller space between columns            */
+}
+
+#about .about-row img {
+  width: 500px;        /* keep the original image width            */
+  flex: 0 0 500px;     /* lock it so it won’t stretch or shrink    */
+}
+
+#about .who-text,
+#about .drives-text {
+  flex: 1 1 auto;      /* let text column fill remaining width     */
+  max-width: 620px;    /* optional: cap the width so lines stay readable */
+}
+/* === enlarge only the 1st image in ABOUT section ============= */
+#about .about-row:first-of-type img {
+  width: 680px;        /* pick any size you like (e.g., 580‑680 px) */
+  flex: 0 0 680px;     /* lock that new width                       */
+}
+
+/* === HERO SECTION → WHITE BAR ================================== */
+.hero {
+  background: #ffffff !important;   /* plain white */
+  color: #111 !important;           /* dark text   */
+}
+
+/* optional: delete the faint circle overlay */
+.hero::before { display: none; }
+
+/* darken just the big title, if you like */
+.hero-text h1 { color: #111 !important; }
+
+/* === HERO should blend smoothly into next section ============ */
+#home {
+  padding-bottom: 20px;   /* or 0 if you want no gap at all   */
+  border-bottom: none;    /* remove grey divider              */
+}
+
+/* optional: tighten top of the next section if you like */
+#services,  /* mission‑vision section */
+.core-values, 
+#about {
+  padding-top: 40px;      /* was 60px – feels lighter         */
+}
+
+/* one‑liner helper */
+.hidden{display:none!important;}
+
+
+/* ─── NAV‑BAR HOVER EFFECT ───────────────────────── */
+header nav a{
+    position:relative;          /* needed for the underline bar      */
+    color:#2c2c54;              /* default link colour (keep yours)  */
+    text-decoration:none;
+    transition:color .25s ease; /* smooth colour change              */
+}
+
+/* change colour on hover / keyboard focus */
+header nav a:hover,
+header nav a:focus{
+    color:#b82e2e;              /* new cherry‑red highlight           */
+}
+
+/* the little sliding bar under each link */
+header nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;               /* distance below text               */
+    width:0;                   /* start invisible                   */
+    height:3px;                /* bar thickness                     */
+    background:#b82e2e;        /* same colour as text hover         */
+    transition:width .25s ease;
+}
+
+/* grow the bar on hover / focus */
+header nav a:hover::after,
+header nav a:focus::after{
+    width:100%;                /* full underline                    */
+}
+
+/* ─── REVEAL‑ON‑SCROLL ANIMATIONS ───────────────────────── */
+@keyframes slideInFromLeft{
+  0%   {transform:translateX(-60px);opacity:0}
+  100% {transform:translateX(0);  opacity:1}
+}
+@keyframes slideInFromRight{
+  0%   {transform:translateX(60px);opacity:0}
+  100% {transform:translateX(0); opacity:1}
+}
+
+/* starting state (hidden + no pointer hit) */
+.reveal-slide-left,
+.reveal-slide-right{
+  opacity:0;
+  pointer-events:none;
+  will-change:transform,opacity;     /* smoother */
+}
+
+/* active class added by JS triggers the animation */
+.reveal-slide-left.revealed{
+  animation:slideInFromLeft .8s ease-out forwards;
+}
+.reveal-slide-right.revealed{
+  animation:slideInFromRight .8s ease-out forwards;
+}
+
+.what-drives-img {
+  display: block;
+  margin-left: 60px;     /* 👈 This moves it slightly to the right */
+  border-radius: 10px;   /* Optional: if you want soft corners */
+  max-width: 100%;
+  height: auto;
+}
+.core-text {
+  transform: translateX(-100px); /* 👈 forcefully moves left */
+}
+
+
+  </style>
+</head>
+<body>
+
+    <!-- Modal Popup -->
+<div id="popupOverlay" class="overlay hidden">
+  <div class="popup">
+    <span id="closePopup" class="close">&times;</span>
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <div class="form-group">
+        <input type="text" placeholder="First Name *" required />
+        <input type="text" placeholder="Last Name" />
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Email *" required />
+        <input type="tel" placeholder="Phone" />
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Company" />
+        <select required>
+  <option value="">Select Country *</option>
+  <option value="Afghanistan">Afghanistan</option>
+  <option value="Albania">Albania</option>
+  <option value="Algeria">Algeria</option>
+  <option value="Andorra">Andorra</option>
+  <option value="Angola">Angola</option>
+  <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+  <option value="Argentina">Argentina</option>
+  <option value="Armenia">Armenia</option>
+  <option value="Australia">Australia</option>
+  <option value="Austria">Austria</option>
+  <option value="Azerbaijan">Azerbaijan</option>
+  <option value="Bahamas">Bahamas</option>
+  <option value="Bahrain">Bahrain</option>
+  <option value="Bangladesh">Bangladesh</option>
+  <option value="Barbados">Barbados</option>
+  <option value="Belarus">Belarus</option>
+  <option value="Belgium">Belgium</option>
+  <option value="Belize">Belize</option>
+  <option value="Benin">Benin</option>
+  <option value="Bhutan">Bhutan</option>
+  <option value="Bolivia">Bolivia</option>
+  <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+  <option value="Botswana">Botswana</option>
+  <option value="Brazil">Brazil</option>
+  <option value="Brunei">Brunei</option>
+  <option value="Bulgaria">Bulgaria</option>
+  <option value="Burkina Faso">Burkina Faso</option>
+  <option value="Burundi">Burundi</option>
+  <option value="Cabo Verde">Cabo Verde</option>
+  <option value="Cambodia">Cambodia</option>
+  <option value="Cameroon">Cameroon</option>
+  <option value="Canada">Canada</option>
+  <option value="Central African Republic">Central African Republic</option>
+  <option value="Chad">Chad</option>
+  <option value="Chile">Chile</option>
+  <option value="China">China</option>
+  <option value="Colombia">Colombia</option>
+  <option value="Comoros">Comoros</option>
+  <option value="Congo (Brazzaville)">Congo (Brazzaville)</option>
+  <option value="Congo (Kinshasa)">Congo (Kinshasa)</option>
+  <option value="Costa Rica">Costa Rica</option>
+  <option value="Croatia">Croatia</option>
+  <option value="Cuba">Cuba</option>
+  <option value="Cyprus">Cyprus</option>
+  <option value="Czech Republic">Czech Republic</option>
+  <option value="Denmark">Denmark</option>
+  <option value="Djibouti">Djibouti</option>
+  <option value="Dominica">Dominica</option>
+  <option value="Dominican Republic">Dominican Republic</option>
+  <option value="Ecuador">Ecuador</option>
+  <option value="Egypt">Egypt</option>
+  <option value="El Salvador">El Salvador</option>
+  <option value="Equatorial Guinea">Equatorial Guinea</option>
+  <option value="Eritrea">Eritrea</option>
+  <option value="Estonia">Estonia</option>
+  <option value="Eswatini">Eswatini</option>
+  <option value="Ethiopia">Ethiopia</option>
+  <option value="Fiji">Fiji</option>
+  <option value="Finland">Finland</option>
+  <option value="France">France</option>
+  <option value="Gabon">Gabon</option>
+  <option value="Gambia">Gambia</option>
+  <option value="Georgia">Georgia</option>
+  <option value="Germany">Germany</option>
+  <option value="Ghana">Ghana</option>
+  <option value="Greece">Greece</option>
+  <option value="Grenada">Grenada</option>
+  <option value="Guatemala">Guatemala</option>
+  <option value="Guinea">Guinea</option>
+  <option value="Guinea-Bissau">Guinea-Bissau</option>
+  <option value="Guyana">Guyana</option>
+  <option value="Haiti">Haiti</option>
+  <option value="Honduras">Honduras</option>
+  <option value="Hungary">Hungary</option>
+  <option value="Iceland">Iceland</option>
+  <option value="India">India</option>
+  <option value="Indonesia">Indonesia</option>
+  <option value="Iran">Iran</option>
+  <option value="Iraq">Iraq</option>
+  <option value="Ireland">Ireland</option>
+  <option value="Israel">Israel</option>
+  <option value="Italy">Italy</option>
+  <option value="Ivory Coast">Ivory Coast</option>
+  <option value="Jamaica">Jamaica</option>
+  <option value="Japan">Japan</option>
+  <option value="Jordan">Jordan</option>
+  <option value="Kazakhstan">Kazakhstan</option>
+  <option value="Kenya">Kenya</option>
+  <option value="Kiribati">Kiribati</option>
+  <option value="Kuwait">Kuwait</option>
+  <option value="Kyrgyzstan">Kyrgyzstan</option>
+  <option value="Laos">Laos</option>
+  <option value="Latvia">Latvia</option>
+  <option value="Lebanon">Lebanon</option>
+  <option value="Lesotho">Lesotho</option>
+  <option value="Liberia">Liberia</option>
+  <option value="Libya">Libya</option>
+  <option value="Liechtenstein">Liechtenstein</option>
+  <option value="Lithuania">Lithuania</option>
+  <option value="Luxembourg">Luxembourg</option>
+  <option value="Madagascar">Madagascar</option>
+  <option value="Malawi">Malawi</option>
+  <option value="Malaysia">Malaysia</option>
+  <option value="Maldives">Maldives</option>
+  <option value="Mali">Mali</option>
+  <option value="Malta">Malta</option>
+  <option value="Marshall Islands">Marshall Islands</option>
+  <option value="Mauritania">Mauritania</option>
+  <option value="Mauritius">Mauritius</option>
+  <option value="Mexico">Mexico</option>
+  <option value="Micronesia">Micronesia</option>
+  <option value="Moldova">Moldova</option>
+  <option value="Monaco">Monaco</option>
+  <option value="Mongolia">Mongolia</option>
+  <option value="Montenegro">Montenegro</option>
+  <option value="Morocco">Morocco</option>
+  <option value="Mozambique">Mozambique</option>
+  <option value="Myanmar">Myanmar</option>
+  <option value="Namibia">Namibia</option>
+  <option value="Nauru">Nauru</option>
+  <option value="Nepal">Nepal</option>
+  <option value="Netherlands">Netherlands</option>
+  <option value="New Zealand">New Zealand</option>
+  <option value="Nicaragua">Nicaragua</option>
+  <option value="Niger">Niger</option>
+  <option value="Nigeria">Nigeria</option>
+  <option value="North Korea">North Korea</option>
+  <option value="North Macedonia">North Macedonia</option>
+  <option value="Norway">Norway</option>
+  <option value="Oman">Oman</option>
+  <option value="Pakistan">Pakistan</option>
+  <option value="Palau">Palau</option>
+  <option value="Palestine">Palestine</option>
+  <option value="Panama">Panama</option>
+  <option value="Papua New Guinea">Papua New Guinea</option>
+  <option value="Paraguay">Paraguay</option>
+  <option value="Peru">Peru</option>
+  <option value="Philippines">Philippines</option>
+  <option value="Poland">Poland</option>
+  <option value="Portugal">Portugal</option>
+  <option value="Qatar">Qatar</option>
+  <option value="Romania">Romania</option>
+  <option value="Russia">Russia</option>
+  <option value="Rwanda">Rwanda</option>
+  <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+  <option value="Saint Lucia">Saint Lucia</option>
+  <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+  <option value="Samoa">Samoa</option>
+  <option value="San Marino">San Marino</option>
+  <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+  <option value="Saudi Arabia">Saudi Arabia</option>
+  <option value="Senegal">Senegal</option>
+  <option value="Serbia">Serbia</option>
+  <option value="Seychelles">Seychelles</option>
+  <option value="Sierra Leone">Sierra Leone</option>
+  <option value="Singapore">Singapore</option>
+  <option value="Slovakia">Slovakia</option>
+  <option value="Slovenia">Slovenia</option>
+  <option value="Solomon Islands">Solomon Islands</option>
+  <option value="Somalia">Somalia</option>
+  <option value="South Africa">South Africa</option>
+  <option value="South Korea">South Korea</option>
+  <option value="South Sudan">South Sudan</option>
+  <option value="Spain">Spain</option>
+  <option value="Sri Lanka">Sri Lanka</option>
+  <option value="Sudan">Sudan</option>
+  <option value="Suriname">Suriname</option>
+  <option value="Sweden">Sweden</option>
+  <option value="Switzerland">Switzerland</option>
+  <option value="Syria">Syria</option>
+  <option value="Taiwan">Taiwan</option>
+  <option value="Tajikistan">Tajikistan</option>
+  <option value="Tanzania">Tanzania</option>
+  <option value="Thailand">Thailand</option>
+  <option value="Timor-Leste">Timor-Leste</option>
+  <option value="Togo">Togo</option>
+  <option value="Tonga">Tonga</option>
+  <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+  <option value="Tunisia">Tunisia</option>
+  <option value="Turkey">Turkey</option>
+  <option value="Turkmenistan">Turkmenistan</option>
+  <option value="Tuvalu">Tuvalu</option>
+  <option value="Uganda">Uganda</option>
+  <option value="Ukraine">Ukraine</option>
+  <option value="United Arab Emirates">United Arab Emirates</option>
+  <option value="United Kingdom">United Kingdom</option>
+  <option value="United States">United States</option>
+  <option value="Uruguay">Uruguay</option>
+  <option value="Uzbekistan">Uzbekistan</option>
+  <option value="Vanuatu">Vanuatu</option>
+  <option value="Vatican City">Vatican City</option>
+  <option value="Venezuela">Venezuela</option>
+  <option value="Vietnam">Vietnam</option>
+  <option value="Yemen">Yemen</option>
+  <option value="Zambia">Zambia</option>
+  <option value="Zimbabwe">Zimbabwe</option>
+</select>
+
+      </div>
+      <div class="form-group">
+        <select required>
+  <option value="">Select Service *</option>
+  <option value="MEP BIM Modeling">MEP BIM Modeling</option>
+  <option value="HVAC Design">HVAC Design</option>
+  <option value="Electrical BIM Services">Electrical BIM Services</option>
+  <option value="Plumbing Design">Plumbing Design</option>
+  <option value="Fire Fighting Layout">Fire Fighting Layout</option>
+  <option value="Architectural BIM Modeling">Architectural BIM Modeling</option>
+  <option value="Structural BIM Modeling">Structural BIM Modeling</option>
+  <option value="Steel Structure Detailing">Steel Structure Detailing</option>
+  <option value="BIM Coordination / Clash Detection">BIM Coordination / Clash Detection</option>
+</select>
+
+        <select required>
+  <option value="">Project Type *</option>
+  <option value="New Construction">New Construction</option>
+  <option value="Renovation / Retrofit">Renovation / Retrofit</option>
+  <option value="Interior Fit-Out">Interior Fit-Out</option>
+  <option value="Infrastructure">Infrastructure</option>
+  <option value="Design Stage Support">Design Stage Support</option>
+  <option value="Construction Stage Support">Construction Stage Support</option>
+  <option value="As-Built Modeling">As-Built Modeling</option>
+  <option value="Pre-Construction Coordination">Pre-Construction Coordination</option>
+  <option value="Residential Project">Residential Project</option>
+  <option value="Commercial / Office Project">Commercial / Office Project</option>
+  <option value="Industrial Facility">Industrial Facility</option>
+  <option value="Healthcare Facility">Healthcare Facility</option>
+  <option value="Hospitality / Hotel">Hospitality / Hotel</option>
+  <option value="Educational Institution">Educational Institution</option>
+</select>
+
+      </div>
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+
+  <header>
+    <div class="logo-button">
+      <a href="#" id="home-logo"><img src="logo.png" alt="Elegant BIM Logo"></a>
+    </div>
+    <nav>
+  <a href="#about">ABOUT</a>
+  <a href="services.html">SERVICES</a>
+  <a href="#projects">PROJECTS</a>
+  <a href="#contact" id="contact-link">CONTACT</a>
+</nav>
+
+  </header>
+
+
+  <section id="home" class="hero">
+  <div class="hero-text">
+    <h1>ELEGANT BIM TECHNOLOGIES</h1> 
+    <p>Innovating the future of Building Information Modeling.</p>
+    <div class="hero-buttons">
+      <button class="btn-dark">Explore Projects</button>
+      <button class="btn-light" id="home-contact-btn">Contact Us</button>
+
+    </div>
+  </div>
+
+  <!-- Moved outside of hero-text to align right -->
+  <div class="hero-image slideshow" id="hero-slideshow" data-images='["slide1.jpg", "slide2.jpg", "slide3.jpg"]'></div>
+</section>
+
+  <section id="about">
+    <div class="who-we-are">
+      <div class="about-row">
+        <div class="who-text">
+          <h2>WHO WE ARE</h2>
+          <p>Elegant BIM Technologies is a bold and innovative startup formed by a passionate team of experienced engineers and designers. Our goal is to redefine the possibilities of Building Information Modeling (BIM) through intelligence, precision, and collaboration.</p>
+          <p><strong>Our Purpose</strong><br>
+          We aim to bridge the gap in digital engineering with agile and sustainable solutions, bringing next-gen BIM to architectural and construction landscapes across India and beyond.</p>
+          <p><strong>Experienced yet Fresh</strong><br>
+          Though a young company, we bring years of hands-on project experience and deep technical know-how that help us deliver value, efficiency, and forward-thinking solutions.</p>
+          <p><strong>Collaborative and Curious</strong><br>
+          We work closely with renowned architects and consultants, embracing global trends and tools to deliver world-class outcomes for every client.</p>
+        </div>
+        <img src="who-we-are-image.png" alt="Who We Are">
+      </div>
+      <div class="about-row">
+        <img src="what-drives-us.png" alt="What Drives Us" class="what-drives-img">
+
+        <div class="drives-text">
+          <h2>WHAT DRIVES US</h2>
+          <p>Our three pillars—<strong>INNOVATION, INTEGRITY, EXCELLENCE</strong>—guide every decision we make and shape every solution we deliver. We believe in building long-lasting relationships with clients through trust, creativity, and exceptional execution.</p>
+          <p><strong>Corporate Social Responsibility</strong><br>
+          We are committed to giving back. Our early CSR efforts support causes that matter:</p>
+          <ul>
+            <li>Education and empowerment programs in underserved communities</li>
+            <li>Green initiatives promoting sustainable development</li>
+            <li>Health and welfare support across labor sectors</li>
+          </ul>
+          <p>To learn more or collaborate with us, write to <a href="mailto:info@elegantbimtechnologies.com">info@elegantbimtechnologies.com</a></p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  
+
+  
+
+  <section id="contact-section" class="contact-section">
+<h2 class="location-title">Where are we located?</h2>
+
+<div class="contact-layout">
+  <div class="contact-info modern-contact">
+    <div class="location-header">HEADQUARTERS</div>
+    <div class="location-company">Elegant BIM Technologies</div>
+    <div class="location-address">
+      NO.30, 1<sup>st</sup> Cross Street<br>
+      M G Nagar, Poonamallee,<br>
+      Chennai – 600 056, Tamil Nadu, India
+    </div>
+    <div class="location-contact">
+      <div class="contact-person">Ms. Krithiga Paramesvaran </div>
+      <div><span class="icon">&#9993;</span> <a href="mailto:info@elegantbimtechnologies.com">info@elegantbimtechnologies.com</a></div>
+      <div><span class="icon">&#9742;</span> +91 9176125528</div>
+      <div><span class="icon">&#9742;</span> +91 99417 34839</div>
+    </div>
+  </div>
+
+  <div class="contact-map">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9853892792596!2d80.09187747481178!3d13.010203487301208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5261eb4a4cf8ef%3A0x9fabc3ef44cf9e5e!2sMG%20Nagar%2C%20Poonamallee%2C%20Chennai%2C%20Tamil%20Nadu%20600056!5e0!3m2!1sen!2sin!4v1720518948386!5m2!1sen!2sin" 
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+
+    <h3>Reach us Out! Any Questions?</h3>
+    <p>We are here to help you out. Get in touch!</p>
+    <button class="btn-contact">Write to Us</button>
+  </div>
+</section>
+
+
+  <section id="home" class="mission-vision">
+    <div class="mission-text">
+      <h2>OUR MISSION & VISION</h2>
+      <p>To deliver accurate, efficient, and collaborative BIM solutions tailored to the needs of modern infrastructure and architectural projects. Empowering the construction industry with intelligent digital models that lead to smarter, faster, and sustainable project execution.</p>
+    </div>
+    <div class="mission-image">
+      <img src="vision-mission.png" alt="Mission Vision">
+    </div>
+  </section>
+
+  <section class="core-values">
+    <div class="core-text">
+      <h2>CORE VALUES</h2>
+      <p><strong>INNOVATION, INTEGRITY, AND EXCELLENCE</strong> is the philosophy for our company.</p>
+      <p>At the heart of Elegant’s work are our core values: innovation, which drives us to continually improve; integrity, which ensures we work ethically and transparently; and excellence, which is our standard in all projects.</p>
+    </div>
+    <img src="core-values.jpg" alt="Core Values Image">
+  </section>
+
+
+  <button class="floating-quote-button">GET A QUOTE</button>
+
+   <section id="projects" class="projects-section">
+    
+
+  <style>
+
+/* Popup Modal */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.popup {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+.hidden {
+  display: none;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+input, select, textarea {
+  flex: 1;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+button[type="submit"] {
+  background-color: #b82e2e;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button[type="submit"]:hover {
+  background-color: #004a82;
+}
+
+
+    .projects-section {
+      padding: 60px 40px;
+      background-color: #f4f4f4;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .projects-section h2 {
+      text-align: center;
+      font-size: 36px;
+      color: #222;
+      margin-bottom: 60px;
+      letter-spacing: 1px;
+    }
+
+    .project-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .project-text {
+      flex: 1 1 40%;
+    }
+
+    .project-text h3 {
+      font-size: 24px;
+      color: #1a1a1a;
+      margin-bottom: 15px;
+    }
+
+    .project-text p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+/* ───‑‑‑ PROJECT SLIDES – FINAL FIX ‑‑‑───────────────────────────── */
+.project-images{
+  flex:1 1 55%;
+  position:relative;
+  height:auto;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:15px;
+  /* remove panel */
+       /* ← kills white bg            */
+  box-shadow:none;                       /* optional: remove drop‑shadow*/
+}
+
+.project-images{
+  max-width:560px;          /* shrink slide frame */
+  margin:auto;
+
+  box-shadow:none;
+}
+.project-images img{object-fit:contain!important;}
+
+/* smoother cross‑fade for every slide */
+.project-images img{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  object-fit:contain;
+  border-radius:15px;
+
+  /* ✨ smooth fade */
+  opacity:0;
+  transition:opacity .9s ease;        /* 0.9 s fade, nice & gentle */
+  will-change:opacity;                /* hint for the browser/GPU  */
+}
+
+
+/* every slide */
+.project-images img{
+  position:absolute;
+  inset:0;                /* shorthand: top/right/bottom/left = 0   */
+  width:100%;height:100%;
+  object-fit:cover;       /* use COVER so we never see page bg       */
+  border-radius:15px;
+  opacity:0;
+  transition:opacity .9s ease-in-out;
+  z-index:0;              /* base layer                               */
+  pointer-events:none;    /* never intercept clicks / prevent “stuck” */
+}
+
+/* the “visible” slide */
+.project-images img.active{
+  opacity:1;
+  z-index:1;              /* stays on top of inactive ones            */
+  pointer-events:auto;    /* (optional) restore events if you need it */
+}
+
+/* guarantee hidden slides don’t flash after fade‑out                 */
+.project-images img.fadeout{
+  opacity:0!important;
+  z-index:0!important;
+}
+
+/* ---- final sizing / fit for every slide ---- */
+.project-images{
+  max-width:620px;              /* ✅ make slideshow a bit smaller      */
+  margin:auto;                  /* ✅ center inside the grey panel      */
+}
+.project-images img{
+  object-fit:contain !important;/* ✅ show whole picture (no cropping)  */
+}
+
+
+    .client-values {
+      margin-top: 20px;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .client-values h4 {
+      font-size: 18px;
+      color: #0078d4;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .client-values .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .client-values .info-grid div {
+      font-size: 15px;
+      color: #444;
+    }
+
+    .client-values .info-grid div strong {
+      display: block;
+      font-weight: 600;
+      color: #000;
+    }
+
+    .client-values .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+      font-size: 13px;
+      color: #777;
+    }
+
+    .client-values .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .client-values .social-icons a {
+      text-decoration: none;
+      font-size: 18px;
+      color: #0078d4;
+    }
+
+    .client-values .social-icons a:hover {
+      color: #005fa3;
+    }
+
+    @media (max-width: 768px) {
+      .project-item {
+        flex-direction: column;
+      }
+
+      .project-images {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* --- SERVICES visibility & centring -------------------- */
+.hidden{display:none!important;}
+
+#services-section{
+  max-width:960px;           /* keeps it from touching page edges   */
+  margin:0 auto 80px;        /* centres horizontally + bottom gap   */
+}
+
+/* simple accordion look‑and‑feel */
+#services-section details{
+  border:1px solid #ddd;
+  border-radius:8px;
+  background:#fff;
+  margin-bottom:18px;
+  transition:all .25s ease;
+}
+#services-section summary{
+  cursor:pointer;
+  padding:14px 18px;
+  font-size:20px;
+  font-weight:600;
+  list-style:none;
+  position:relative;
+}
+#services-section summary::-webkit-details-marker{display:none;}
+#services-section summary::after{
+  content:"▾";
+  position:absolute;right:18px;top:16px;
+  transition:transform .25s;
+}
+#services-section details[open] summary::after{transform:rotate(-180deg);}
+#services-section ul{padding:0 40px 20px;margin:0;}
+#services-section li{line-height:1.6;margin:6px 0;}
+
+
+    /* Centre the accordion container */
+#services{
+  max-width: 960px;        /* prevent it stretching edge‑to‑edge      */
+  margin: 0 auto 80px;     /* centres it (auto left & right) + bottom space */
+}
+  </style>
+
+  <h2>PROJECTS</h2>
+
+  <!-- Project 1 -->
+  <div class="project-item">
+    <div class="project-text">
+      <h3>EXHIBITION CENTER</h3>
+      <p>LOD 350 Model has been updated based on the construction drawings for all disciplines, including Structural, Architectural, and MEP Services.</p>
+      <p>In addition, landscaping details and parking layouts have been integrated into the model to enhance the overall aesthetic design.</p>
+
+      <div class="client-values">
+        <h4>CLIENT VALUES</h4>
+        <div class="info-grid">
+          <div><strong>Client:</strong> Jaguar</div>
+          <div><strong>Architect:</strong> Atkins</div>
+          <div><strong>Area:</strong> 116000 m²</div>
+          <div><strong>Sector:</strong> Hospitality</div>
+          <div><strong>Scope of Work:</strong> MEP Design</div>
+        </div>
+        <div class="footer">
+          <div></div>
+          <div class="social-icons">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-images slideshow" data-images='["project0.png", "project1.png", "project2.jpg"]'></div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-item">
+    <div class="project-text">
+      <h3>DMCC UPTOWN PLAZA</h3>
+      <p>LOD 500 Model updated based on the As-Built drawings for all the Disciplines. (Structural, Architectural, Interior Design & MEP Services).</p>
+      <p>Plaza of 21,000 SQM with Backstage, Plaza and Amenity Building in Uptown Dubai.</p>
+
+      <div class="client-values">
+        <h4>CLIENT VALUES</h4>
+        <div class="info-grid">
+          <div><strong>Client:</strong> DMCC</div>
+          <div><strong>Architect:</strong> Woods Bagot</div>
+          <div><strong>Area:</strong> 21000 m²</div>
+          <div><strong>Sector:</strong> Mixed-Use</div>
+          <div><strong>Scope of Work:</strong> BIM Coordination</div>
+        </div>
+        <div class="footer">
+          <div></div>
+          <div class="social-icons">
+         
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-images slideshow" data-images='["project3.png", "project4.jpg", "project5.png"]'></div>
+  </div>
+
+    <!-- Project 3 -->
+  <div class="project-item">
+    <div class="project-text">
+      <h3>INDUSTRIAL PARK</h3>
+      <p>LOD 350 Model has been updated based on the construction drawings for all disciplines, including Structural, Architectural, and MEP Services.</p>
+      <p>In addition, landscaping details and parking layouts have been integrated into the model to enhance the overall aesthetic design.</p>
+
+      <div class="client-values">
+        <h4>CLIENT VALUES</h4>
+        <div class="info-grid">
+          <div><strong>Client:</strong> Jaguar</div>
+          <div><strong>Architect:</strong> Atkins</div>
+          <div><strong>Area:</strong> 116000 m²</div>
+          <div><strong>Sector:</strong> Hospitality</div>
+          <div><strong>Scope of Work:</strong> MEP Design</div>
+        </div>
+        <div class="footer">
+          <div></div>
+          <div class="social-icons">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-images slideshow" data-images='["project6.png", "project7.jpg", "project8.jpg"]'></div>
+  </div>
+
+
+  <script>
+    document.querySelectorAll('.slideshow').forEach(container => {
+      const imagePaths = JSON.parse(container.getAttribute('data-images'));
+      let index = 0;
+
+      imagePaths.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        if (i === 0) img.classList.add('active');
+        container.appendChild(img);
+      });
+
+      const images = container.querySelectorAll('img');
+      setInterval(() => {
+        images[index].classList.remove('active');
+        index = (index + 1) % images.length;
+        images[index].classList.add('active');
+      }, 3000);
+    });
+  </script>
+</section>
+
+
+  <footer>
+    &copy; 2025 Elegant BIM Technologies. All rights reserved.
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelector('a[href="#about"]').addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelectorAll("section").forEach(section => section.style.display = "none");
+        const aboutSection = document.querySelector("#about");
+        const whoWeAreSection = document.querySelector(".who-we-are");
+        if (aboutSection && whoWeAreSection) {
+          aboutSection.style.display = "block";
+          whoWeAreSection.style.display = "flex";
+        }
+        window.scrollTo({ top: aboutSection.offsetTop, behavior: 'smooth' });
+      });
+
+      document.getElementById("home-logo").addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelectorAll("section").forEach(section => section.style.display = "none");
+        document.querySelector("#home").style.display = "flex";
+        document.querySelector("#services").style.display = "flex";
+        document.querySelector(".core-values").style.display = "flex";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+  const projectSection = document.querySelector("#projects");
+  const exploreBtn = document.querySelector(".btn-dark");
+  const projectLink = document.querySelector("a[href='#projects']");
+
+  // Hide projects by default on page load
+  projectSection.style.display = "none";
+
+  function hideAllSections() {
+    document.querySelectorAll("section").forEach(section => {
+      section.style.display = "none";
+    });
+  }
+
+  if (exploreBtn) {
+    exploreBtn.addEventListener("click", function () {
+      hideAllSections();
+      projectSection.style.display = "block";
+      window.scrollTo({ top: projectSection.offsetTop, behavior: 'smooth' });
+    });
+  }
+
+  if (projectLink) {
+    projectLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      hideAllSections();
+      projectSection.style.display = "block";
+      window.scrollTo({ top: projectSection.offsetTop, behavior: 'smooth' });
+    });
+  }
+});
+
+// existing interval …
+setInterval(() => {
+  images[index].classList.remove('active');
+  /* NEW → ensure the old slide truly resets */
+  images[index].style.opacity = 0;          // ← hard‑reset
+
+  index = (index + 1) % images.length;
+  images[index].classList.add('active');
+}, 3000);   // you can keep or shorten this delay
+
+
+  </script>
+<script>
+/* ─── UNIVERSAL SLIDESHOW  – no duplicates, no leaks ───────── */
+document.addEventListener('DOMContentLoaded', () => {
+
+  document.querySelectorAll('.slideshow').forEach(container => {
+    const paths  = JSON.parse(container.dataset.images);
+    const imgs   = [];
+
+    // build slides only once
+    paths.forEach((src,i) => {
+      const pic = new Image();
+      pic.src = src;
+      pic.alt = '';
+      if(i===0) pic.classList.add('active');
+      container.appendChild(pic);
+      imgs.push(pic);
+    });
+
+    let idx = 0;
+    setInterval(() => {
+      /* fade‑out old */
+      imgs[idx].classList.remove('active');
+      imgs[idx].style.opacity = 0;        // hard‑reset
+
+      /* show next */
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, 3500);                             // adjust speed here
+  });
+
+});
+</script>
+
+
+<script>
+document.getElementById("contact-link").addEventListener("click", function (e) {
+  e.preventDefault();
+  document.querySelectorAll("section").forEach(section => {
+    section.style.display = "none";
+  });
+  document.getElementById("contact-section").style.display = "block";
+  window.scrollTo({ top: document.getElementById("contact-section").offsetTop, behavior: 'smooth' });
+});
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const homeContactBtn = document.getElementById("home-contact-btn");
+
+    if (homeContactBtn) {
+      homeContactBtn.addEventListener("click", function () {
+        document.querySelectorAll("section").forEach(section => {
+          section.style.display = "none";
+        });
+        const contactSection = document.getElementById("contact-section");
+        contactSection.style.display = "block";
+        window.scrollTo({ top: contactSection.offsetTop, behavior: 'smooth' });
+      });
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const popup = document.getElementById('popupOverlay');
+    const quoteBtn = document.querySelector('.floating-quote-button');
+    const writeToUsBtn = document.querySelector('.btn-contact');
+    const closeBtn = document.getElementById('closePopup');
+
+    function openPopup() {
+      popup.classList.remove('hidden');
+    }
+
+    if (quoteBtn) quoteBtn.addEventListener('click', openPopup);
+    if (writeToUsBtn) writeToUsBtn.addEventListener('click', openPopup);
+    if (closeBtn) closeBtn.addEventListener('click', () => popup.classList.add('hidden'));
+
+    window.addEventListener('click', (e) => {
+      if (e.target === popup) {
+        popup.classList.add('hidden');
+      }
+    });
+  });
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const navServices = document.querySelector('a[href="#services"]');
+  const allSections = document.querySelectorAll('section');     // every <section>
+  const servicesSec = document.getElementById('services');
+
+  function showServices(){
+    /* hide everything else */
+    allSections.forEach(sec => sec.style.display = 'none');
+    /* show Services */
+    servicesSec.style.display = 'block';
+    servicesSec.classList.remove('hidden');     // in case you refresh while hidden
+    /* scroll to top smoothly */
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  navServices.addEventListener('click', e => {
+    e.preventDefault();          // stop default jump
+    showServices();
+  });
+});
+</script>
+
+<script>
+  function toggleAccordion(id) {
+    const content = document.getElementById(id);
+    content.classList.toggle('hidden');
+  }
+</script>
+
+<script>
+/* ─── tiny helper to animate when the element hits the viewport ─── */
+document.addEventListener('DOMContentLoaded', () => {
+  const revealables = document.querySelectorAll('.reveal-slide-left, .reveal-slide-right');
+
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed');   // run animation
+        observer.unobserve(entry.target);         // animate only once
+      }
+    });
+  }, {threshold:0.15});  // 15 % of element visible
+
+  revealables.forEach(el => io.observe(el));
+});
+</script>
+
+</body>
+</html>

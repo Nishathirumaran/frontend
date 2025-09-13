@@ -1,0 +1,509 @@
+<!-- ▬▬▬▬▬▬▬▬▬▬  services.html  ▬▬▬▬▬▬▬▬▬▬ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Elegant BIM Technologies</title>
+
+  <!-- Font (same as home page) -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+  <style>
+  :root{
+     --blue:#06293d;            /* your dark blue                 */
+     --gold:#b82e2e;            /* accent colour for hover etc.   */
+  }
+
+  /* ----------  base  ---------- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#f8f8f8;color:#222;
+    line-height:1.6;
+  }
+  a{text-decoration:none;color:inherit}
+
+  /* ----------  header  ---------- */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 50px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1);
+  }
+  header img{height:90px}
+  nav a{
+    margin-left:22px;font-weight:700;color:#2c2c54;position:relative;
+  }
+  nav a:hover{color:var(--gold)}
+
+  /* ----------  page title  ---------- */
+  h1.page-title{
+    text-align:center;font-size:42px;margin:60px 0 30px;
+    font-family:'Merriweather',serif;
+  }
+
+  /* ----------  accordion  ---------- */
+  #services-accordion{
+    max-width:960px;margin:0 auto 90px;padding:0 20px;
+  }
+  #services-accordion details{
+    border:1px solid #ddd;border-radius:8px;background:#fff;
+    margin-bottom:18px;transition:all .25s ease;
+  }
+  #services-accordion summary{
+    cursor:pointer;list-style:none;
+    padding:15px 22px;font-size:20px;font-weight:600;
+    position:relative;
+  }
+  #services-accordion summary::-webkit-details-marker{display:none}
+  #services-accordion summary::after{
+    content:"▾";font-size:18px;position:absolute;right:22px;top:18px;
+    transition:transform .25s;
+  }
+  #services-accordion details[open] summary::after{transform:rotate(-180deg)}
+  #services-accordion ul{padding:0 40px 22px;margin:0}
+  #services-accordion li{margin:6px 0}
+
+  /* ----------  footer  ---------- */
+  footer{
+    text-align:center;padding:25px 10px;font-size:14px;background:#fff;
+    border-top:1px solid #ddd;
+  }
+  </style>
+</head>
+<body>
+  
+
+  <!-- Simple header (logo + back link) -->
+  <header>
+    <a href="index.html"><img src="logo.png" alt="Elegant BIM Logo"></a>
+    <nav>
+      <a href="index.html">ABOUT</a>
+      <a href="services.html" style="color:var(--gold)">SERVICES</a>
+      <a href="index.html#projects">PROJECTS</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Page heading -->
+  
+<section id="services" class="animated-services">
+
+  <!-- ─────────────  VALUE‑ADD COPY (after the accordion) ───────────── -->
+<div class="bim-copy">
+
+  <h2>End‑to‑End BIM Outsourcing Services</h2>
+  <p>
+    At <strong>Elegant</strong>, we offer a full range of BIM solutions to support your project.
+    From BIM Consultancy to CAD Drafting, Facilities Management, Pre‑bid Estimation,
+    and 3D Modeling we have you covered from start to finish. Whether you need
+    strategic guidance on implementing BIM or accurate and efficient solutions for
+    your project, <strong>Elegant</strong> can help you succeed.
+  </p>
+
+  <h2>Why Choose <strong>Elegant</strong>?</h2>
+  <p>
+    We take a holistic approach to BIM and project management to ensure seamless
+    coordination throughout the project life‑cycle. We use our expertise, industry
+    knowledge, and the latest technologies to deliver solutions that meet and exceed
+    client expectations. Our team of skilled professionals will provide you with
+    exceptional service and help you achieve your project goals. <strong>Elegant</strong>
+    has the experience and resources to deliver.
+  </p>
+
+  <section class="benefits">
+  <h2>Benefits of Revit BIM Outsourcing Services</h2>
+
+  <ul>
+    <li>Access to experienced BIM engineers</li>
+    <li>Cost savings on training, software, and staffing</li>
+    <li>Increased efficiency and faster delivery</li>
+    <li>High‑quality BIM models and management</li>
+    <li>Seamless integration with your existing team</li>
+  </ul>
+</section>
+
+
+
+</div><section id="software" class="software-section">
+  <h2 class="section-title">Software Proficiency</h2>
+  <p class="software-intro">
+    Our team has sound knowledge and years of experience using software tools like:
+  </p>
+
+  <div class="software-columns">
+    <ul>
+      <li>Autodesk Revit</li>
+      <li>Autodesk Navisworks</li>
+      <li>AutoCAD Civil 3D</li>
+      <li>AutoCAD Architecture</li>
+      <li>MicroStation</li>
+    </ul>
+
+    <div>
+      <h4>Design Software Experience:</h4>
+      <ul>
+        <li>Elite-RHVAC</li>
+        <li>Energy Pro</li>
+        <li>HAP</li>
+        <li>TRACE 700</li>
+        <li>ETAB</li>
+        <li>AUTOSPRINK</li>
+        <li>VISUAL LIGHT</li>
+        <li>LENIER</li>
+        <li>Leica Cloudworx</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Other Software Experience:</h4>
+      <ul>
+        <li>Trimble Tekla</li>
+        <li>SysQue</li>
+        <li>Tekla Structure</li>
+        <li>SolidWorks</li>
+        <li>Autodesk Fabrication</li>
+        <li>SketchUp</li>
+        <li>Bluebeam</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ─────────────  /VALUE‑ADD COPY ───────────── -->
+
+
+  <div class="services-grid">
+    <div class="service-box fade-in-left">
+      <i class="fas fa-fan"></i>
+      <h3>Mechanical (HVAC)</h3>
+      <ul>
+        <li>HVAC load calculations</li>
+        <li>Air conditioning & ventilation</li>
+        <li>Plant room & equipment layout</li>
+        <li>BIM clash detection</li>
+      </ul>
+    </div>
+
+    <div class="service-box fade-in-right">
+      <i class="fas fa-bolt"></i>
+      <h3>Electrical</h3>
+      <ul>
+        <li>Lighting & power layouts</li>
+        <li>Emergency backup & UPS</li>
+        <li>Single-line diagrams</li>
+        <li>BMS & ICT systems</li>
+      </ul>
+    </div>
+
+    <div class="service-box fade-in-left">
+      <i class="fas fa-tint"></i>
+      <h3>Plumbing</h3>
+      <ul>
+        <li>Hot & cold water system</li>
+        <li>Drainage and vent design</li>
+        <li>Grey-water reuse</li>
+        <li>Pump sizing & layout</li>
+      </ul>
+    </div>
+
+    <div class="service-box fade-in-right">
+      <i class="fas fa-fire-extinguisher"></i>
+      <h3>Fire Fighting</h3>
+      <ul>
+        <li>Sprinkler & hydrant design</li>
+        <li>Fire suppression systems</li>
+        <li>Smoke control & pressurization</li>
+        <li>NFPA-compliant layouts</li>
+      </ul>
+    </div>
+
+    <div class="service-box fade-in-right">
+      <i class="fas fa-building"></i>
+      <h3>Architectural</h3>
+      <ul>
+        <li>Concept & mass modelling in BIM</li>
+        <li>Space planning & interior detailing</li>
+        <li>Façade envelope & curtain‑wall systems</li>
+        <li>Sustainability studies (LEED / IGBC)</li>
+      </ul>
+    </div>
+
+    <div class="service-box fade-in-right">
+      <i class="fas fa-industry"></i>
+      <h3>Structural</h3>
+      <ul>
+        <li>Reinforced‑concrete frame & foundations</li>
+        <li>Wind & seismic analysis (ETABS / STAAD)</li>
+        <li>Post‑tensioned slabs & transfer girders</li>
+        <li>Integrated structural BIM coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ▬▬▬▬▬▬▬  /SERVICES  ▬▬▬▬▬▬▬ -->
+
+
+<!-- put this inside <head> … </head>  -->
+<style>
+/* ——— Centre the list within #services only ——— */
+#services details ul{
+    /* keeps bullets, but centres whole list box */
+    list-style-position: inside;  /* bullets still visible           */
+    padding-left: 0;              /* remove extra indent             */
+    text-align: center;           /* centre the text lines           */
+    margin: 0 auto 24px auto;     /* auto ‑> centres the <ul> itself */
+}
+
+#services details ul li{
+    /* optional: finer control of spacing or width */
+    max-width: 38em;              /* keeps very long lines readable  */
+    margin: 4px auto;             /* tiny vertical gap               */
+}
+</style>
+
+<style>
+/* ── BLINK / FLASH on hover for accordion titles ─────────── */
+@keyframes blinkFlash {
+  0%   { background:#fff;   color:#222; }
+  50%  { background:#b82e2e; color:#fff; }   /* bright flash */
+  100% { background:#fff;   color:#222; }
+}
+
+#services details summary {
+  position: relative;                    /* prepare for pseudo ‑> arrow */
+  padding: 16px 48px 16px 22px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  overflow: hidden;                      /* keeps flash inside row */
+  transition: background .3s;
+}
+
+/* fake arrow (keeps layout tidy) */
+#services details summary::after {
+  content: "▾";
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  transition: transform .25s;
+}
+
+#services details[open] summary::after { transform: rotate(-180deg); }
+
+/* 👉  Blink when mouse is over the row */
+#services details summary:hover,
+#services details summary:focus {
+  animation: blinkFlash 0.8s linear;     /* one quick blink */
+}
+
+/* optional – keep a subtle tint after blink */
+#services details summary:hover {
+  background:#f0f8ff;
+}
+</style>
+
+
+<style>
+/* ‑‑‑ SERVICE LISTS: restore bullets & keep them centred‑ish ‑‑‑ */
+#services details ul{
+    /* 1 → bullets visible again */
+    list-style: disc inside;      /* “inside” = bullets align with text */
+
+    /* 2 → optional: centre the whole <ul> block */
+    padding-left: 0;              /* no extra indent */
+    margin: 0 auto 24px auto;     /* auto L/R centres the list box     */
+    max-width: 38em;              /* keeps very long lines readable    */
+}
+
+#services details ul li{
+    margin: 6px 0;                /* small vertical gap between lines  */
+}
+
+.animated-services {
+  padding: 80px 40px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 42px;
+  color: #222;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-box {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+.service-box i {
+  font-size: 36px;
+  color: #b82e2e;
+  margin-bottom: 18px;
+}
+
+.service-box h3 {
+  font-size: 24px;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.service-box ul {
+  list-style: disc inside;
+  text-align: left;
+  color: #444;
+  line-height: 1.7;
+  padding-left: 0;
+}
+
+.fade-in-left {
+  animation: fadeInLeft 1s ease forwards;
+  opacity: 0;
+}
+.fade-in-right {
+  animation: fadeInRight 1s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInRight {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ===== Text‑copy styling inside Services ===== */
+.bim-copy{
+  max-width: 980px;   /* keep it narrow for readability */
+  margin: 60px auto;  /* centre horizontally + top/bottom space */
+  font-family: 'Merriweather', serif;
+  color:#0d172f;      /* same dark‑blue you’re using elsewhere */
+}
+
+.bim-copy h2{
+  font-size: clamp(32px,4vw,58px); /* fluid size 32‑58 px */
+  margin: 0 0 22px 0;
+  line-height: 1.2;
+}
+
+.bim-copy p{
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+.bim-copy .benefits{
+  list-style: disc inside;
+  font-size: 18px;
+  line-height: 1.8;
+  padding-left: 0;    /* inside makes bullets align with text */
+}
+
+.software-section {
+  background: #f9f9f9;
+  padding: 60px 40px;
+  color: #222;
+  text-align: center;
+}
+
+.software-section .section-title {
+  font-size: 38px;
+  margin-bottom: 20px;
+  color: #0d1321;
+}
+
+.software-intro {
+  font-size: 18px;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.software-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 40px;
+  justify-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.software-columns h4 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.software-columns ul {
+  padding-left: 18px;
+  list-style-type: disc;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Center entire block, but keep bullets styled normally */
+.benefits {
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+
+.benefits h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #0a0a23;
+  font-family: 'Georgia', serif;
+}
+
+/* This keeps the list left-aligned inside a center container */
+.benefits ul {
+  display: inline-block;
+  text-align: left;
+  list-style-type: disc;        /* regular filled circle bullets */
+  margin: 20px auto 0;
+  padding-left: 20px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #222;
+}
+
+</style>
+
+  <footer>
+    &copy; 2025 Elegant BIM Technologies. All rights reserved.
+  </footer>
+
+
+</body>
+</html>
+<!-- ▬▬▬▬▬▬▬▬▬▬  /services.html  ▬▬▬▬▬▬▬▬▬▬ -->

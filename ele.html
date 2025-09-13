@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegant BIM Technologies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --blue: #06293d;
+      --gold: #b82e2e;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0; 
+      font-family: 'Merriweather', serif;
+      background: linear-gradient(110deg, #06293d 60%, #b82e2e 100%);
+      color: #222;
+      overflow-x: hidden;
+    }
+    /* Navigation */
+    .main-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 5vw 8px 5vw;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 2px 16px rgba(6,41,61,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: fadeDown 1s;
+    }
+    .logo { height: 76px; }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-btn {
+      font-weight: 700;
+      color: #2c2c54;
+      padding: 4px 13px;
+      border-radius: 13px;
+      transition: background .17s, color .16s;
+      font-size: 1.08rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-btn:after {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 0; height: 0;
+      background: rgba(184,46,46,0.07);
+      border-radius: 50%;
+      transition: all 0.4s;
+      transform: translate(-50%,-50%);
+      z-index: -1;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--gold);
+      background: rgba(184, 46, 46, 0.08);
+    }
+    .nav-btn:hover:after {
+      width: 120%; height: 250%;
+    }
+
+    /* Hero & Animation */
+    .hero-section {
+      min-height: 76vh;
+      background: linear-gradient(to bottom right,rgba(6,41,61,0.79),rgba(184,46,46,0.18)), url('hero-bim.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1.5s cubic-bezier(.5,.02,.3,1);
+    }
+    .hero-section h1 {
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 30px 0 10px 0;
+      animation: slideDown 1.2s cubic-bezier(.21,.7,.59,.97);
+    }
+    .hero-section .hero-tagline {
+      font-size: 1.32rem;
+      font-weight: 400;
+      letter-spacing: 0.7px; color: #f5e9da;
+      margin-top: 12px; margin-bottom: 28px;
+      animation: fadeIn 2.2s .1s backwards;
+    }
+    .cta-btn {
+      margin-top: 25px;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 34px;
+      font-size: 1.13rem;
+      padding: 17px 46px;
+      border: none; font-weight: 600;
+      box-shadow: 0 7px 36px rgba(184,46,46,0.13);
+      cursor: pointer;
+      transition: background .15s, transform .17s;
+      animation: fadeUp 1.3s cubic-bezier(.21,.7,.59,.97);
+    }
+    .cta-btn:hover { background: #9a2323; transform: scale(1.04); }
+
+    /* Value Proposition */
+    .bim-value-prop {
+      margin: -38px auto 0 auto;
+      background: rgba(255,255,255,0.93);
+      padding: 40px 8vw 32px 8vw;
+      max-width: 840px;
+      border-radius: 22px;
+      box-shadow: 0 7px 44px rgba(6,41,61,0.11);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: zoomIn 1.2s cubic-bezier(.16,.78,.32,1.03);
+    }
+    .bim-value-prop h2 {
+      font-size: clamp(2.05rem,4vw,3rem);
+      margin-bottom: 15px;
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .bim-value-prop p {
+      font-size: 1.17rem;
+      margin-bottom: 0;
+      color: #2a2d33;
+    }
+
+    /* Services Grid Animation */
+    .services-section {
+      background: rgba(250,249,249,0.90);
+      padding: 70px 0 36px 0;
+      margin-top: 34px;
+      animation: fadeIn 1.1s 0.18s both;
+    }
+    .section-title {
+      font-size: clamp(2.13rem,3.3vw,2.7rem);
+      color: #181820;
+      font-weight: 800;
+      margin-bottom: 28px;
+      text-align: center;
+      border-left: 8px solid var(--gold);
+      padding-left: 17px;
+      display: inline-block;
+      letter-spacing: .7px;
+      background: linear-gradient(90deg,#fff 70%,#ded8c1 120%);
+      border-radius:16px 0 0 16px;
+      box-shadow: 0 7px 32px rgba(6,41,61,0.07)
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 40px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.86);
+      border-radius: 20px;
+      box-shadow: 0 7px 27px rgba(6,41,61,0.09);
+      padding: 35px 28px 32px 28px;
+      text-align: left;
+      position: relative;
+      transform: translateY(70px);
+      opacity: 0;
+      animation: fadeCard .7s forwards;
+    }
+    .service-card:nth-child(1) { animation-delay:.2s;}
+    .service-card:nth-child(2) { animation-delay:.32s;}
+    .service-card:nth-child(3) { animation-delay:.44s;}
+    .service-card:nth-child(4) { animation-delay:.56s;}
+    .service-card:nth-child(5) { animation-delay:.7s;}
+    .service-card:nth-child(6) { animation-delay:.83s;}
+    .service-card i {
+      font-size: 2.1rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: block;
+      transform: scale(0.8);
+      animation: popIcon .5s forwards .12s cubic-bezier(.16,.91,.65,1.1);
+    }
+    .service-card h3 {
+      color: #111; font-size: 1.26rem; font-weight: 700;
+      margin-top: 0; margin-bottom: 14px;
+    }
+    .service-card ul {
+      padding-left: 16px;
+      font-size: 1.09rem; color: #444; line-height: 1.7;
+      margin: 0;
+    }
+    .service-card ul li { margin-bottom: 7px; }
+
+    /* Feature Row animation */
+    .feature-row {
+      display: flex;
+      gap: 34px;
+      justify-content: center; align-items: stretch;
+      padding: 62px 0 44px 0;
+      background: rgba(6,41,61,0.11);
+      flex-wrap: wrap;
+      animation: fadeIn 1.1s 0.22s;
+    }
+    .feature-col {
+      flex: 1 1 290px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(6,41,61,0.10);
+      margin: 0 10px;
+      padding: 30px 18px 20px 18px;
+      text-align: center;
+      min-width: 260px;
+      max-width: 330px;
+      animation: fadeCard .8s .1s;
+    }
+    .feature-col i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 13px;
+    }
+    .feature-col h4 {
+      margin-top: 0; margin-bottom: 13px;
+      font-size: 1.14rem; font-weight: bold; color: #06293d;
+    }
+    .feature-col p { font-size: 1.06rem; color: #222; margin:0;}
+
+    /* Software Section */
+    .software-section {
+      background: rgba(255,255,255,0.98);
+      padding: 61px 6vw;
+      color: #192028;
+      text-align: center;
+      animation: fadeIn 0.9s;
+    }
+    .software-section .section-title {
+      font-size: 2.1rem;
+      color: #1e2b35;
+      border: none;padding-left:0;
+      background:unset; box-shadow:unset;border-radius:0;
+    }
+    .software-section p {font-size:1.05rem; margin-bottom:32px;}
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px; max-width: 1100px;
+      margin: 0 auto; text-align: left; justify-items: center;
+    }
+    .software-grid h4 {
+      font-weight: 700; margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1.09rem;
+    }
+    .software-grid ul {
+      list-style: disc inside;
+      font-size: 1.01rem;
+      padding-left: 18px;
+      color: #222;
+      min-height: 56px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px 10px 17px 10px;
+      font-size: 1rem;
+      background: #fff;
+      color: #23262b;
+      border-top: 2px solid #e5e5e5;
+      margin-top: 30px;
+      letter-spacing: 0.19px;
+    }
+    @media (max-width: 900px) {
+      .services-grid, .software-grid {grid-template-columns: 1fr;}
+      .feature-row {flex-direction: column;gap:18px;}
+      .feature-col {max-width: 99vw;}
+    }
+    /* Animations */
+    @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+    @keyframes fadeDown { from{transform:translateY(-48px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+    @keyframes fadeUp { from{transform:translateY(48px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+    @keyframes slideDown { from{transform:translateY(-55px); opacity:0} to{transform:translateY(0); opacity:1;} }
+    @keyframes zoomIn{ 0%{transform:scale(.89); opacity:0;} 67%{opacity:1;} 100%{transform:scale(1);opacity:1;} }
+    @keyframes fadeCard {0%{ opacity:0; transform:translateY(60px);} 60%{opacity:1;} 100%{opacity:1; transform:translateY(0);} }
+    @keyframes popIcon {0%{transform:scale(0.6);} 60%{transform:scale(1.15);} 100%{ transform:scale(1);} }
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <a href="index.html"><img src="logo.png" alt="Elegant BIM Logo" class="logo"></a>
+    <div class="nav-links">
+      <a href="#about" class="nav-btn">ABOUT</a>
+      <a href="services.html" class="nav-btn">SERVICES</a>
+      <a href="#projects" class="nav-btn">PROJECTS</a>
+      <a href="#contact" class="nav-btn">CONTACT</a>
+    </div>
+  </nav>
+
+  <section class="hero-section" id="about">
+    <h1>Elegant BIM Technologies</h1>
+    <div class="hero-tagline">
+      Transforming Ideas Into Intelligent Spaces
+    </div>
+    <a href="#services" class="cta-btn">Explore Services</a>
+  </section>
+
+  <section class="bim-value-prop">
+    <h2>End–to–End BIM Outsourcing Services</h2>
+    <p>
+      At <strong>Elegant</strong>, we offer a full range of BIM solutions to support your project. From BIM Consultancy to CAD Drafting, Facilities Management, Pre‑bid Estimation, to 3D Modeling, we have you covered. Whether you need strategic BIM guidance or efficient, accurate project solutions, <strong>Elegant</strong> helps you succeed.
+    </p>
+  </section>
+
+  <section id="services" class="services-section">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-fan"></i>
+        <h3>Mechanical (HVAC)</h3>
+        <ul>
+          <li>HVAC load calculations</li>
+          <li>Air conditioning & ventilation</li>
+          <li>Plant room & equipment layout</li>
+          <li>BIM clash detection</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Electrical</h3>
+        <ul>
+          <li>Lighting & power layouts</li>
+          <li>Emergency backup & UPS</li>
+          <li>Single-line diagrams</li>
+          <li>BMS & ICT systems</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-tint"></i>
+        <h3>Plumbing</h3>
+        <ul>
+          <li>Hot & cold water system</li>
+          <li>Drainage and vent design</li>
+          <li>Grey-water reuse</li>
+          <li>Pump sizing & layout</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-fire-extinguisher"></i>
+        <h3>Fire Fighting</h3>
+        <ul>
+          <li>Sprinkler & hydrant design</li>
+          <li>Fire suppression systems</li>
+          <li>Smoke control & pressurization</li>
+          <li>NFPA-compliant layouts</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-building"></i>
+        <h3>Architectural</h3>
+        <ul>
+          <li>Concept & mass modelling in BIM</li>
+          <li>Space planning & interior detailing</li>
+          <li>Façade envelope & curtain‑wall systems</li>
+          <li>Sustainability studies (LEED / IGBC)</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-industry"></i>
+        <h3>Structural</h3>
+        <ul>
+          <li>Reinforced‑concrete frame & foundations</li>
+          <li>Wind & seismic analysis (ETABS / STAAD)</li>
+          <li>Post‑tensioned slabs & transfer girders</li>
+          <li>Integrated structural BIM coordination</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="feature-row" id="projects">
+    <div class="feature-col">
+      <i class="fas fa-lightbulb"></i>
+      <h4>Why Choose Elegant?</h4>
+      <p>
+        We deliver holistic BIM and project management, fusing expertise, technology, and seamless coordination throughout your project lifecycle.
+      </p>
+    </div>
+    <div class="feature-col">
+      <i class="fas fa-gem"></i>
+      <h4>Our Distinction</h4>
+      <p>
+        Skilled professionals, innovative service, and a commitment to exceeding expectations—making every project a standout achievement.
+      </p>
+    </div>
+    <div class="feature-col">
+      <i class="fas fa-thumbs-up"></i>
+      <h4>Client Benefits</h4>
+      <p>
+        Gain efficiency, reduced costs, faster delivery, skilled team integration, and premium BIM models—all from Elegant.
+      </p>
+    </div>
+  </div>
+
+  <section class="software-section">
+    <h2 class="section-title">Software Proficiency</h2>
+    <p>
+      Our team has expert knowledge and years of hands‑on experience in:
+    </p>
+    <div class="software-grid">
+      <div>
+        <h4>Autodesk Suite</h4>
+        <ul>
+          <li>Autodesk Revit</li>
+          <li>Autodesk Navisworks</li>
+          <li>AutoCAD Civil 3D</li>
+          <li>AutoCAD Architecture</li>
+          <li>MicroStation</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Design Software Experience</h4>
+        <ul>
+          <li>Elite-RHVAC</li>
+          <li>Energy Pro</li>
+          <li>HAP</li>
+          <li>TRACE 700</li>
+          <li>ETAB</li>
+          <li>AUTOSPRINK</li>
+          <li>VISUAL LIGHT</li>
+          <li>LENIER</li>
+          <li>Leica Cloudworx</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Other Software</h4>
+        <ul>
+          <li>Trimble Tekla</li>
+          <li>SysQue</li>
+          <li>Tekla Structure</li>
+          <li>SolidWorks</li>
+          <li>Autodesk Fabrication</li>
+          <li>SketchUp</li>
+          <li>Bluebeam</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:rgba(6,41,61,0.08);padding:54px 0 38px 0;text-align:center;">
+    <h2 style="color:#b82e2e;font-size:2.15rem;">Contact Us</h2>
+    <p style="font-size:1.02rem;color:#b82e2e;">
+      We're ready to support your journey from concept to completion.<br>
+      <strong>Email:</strong> info@elegantbimtechnologies.com &nbsp; | &nbsp;
+      <strong>Phone:</strong>  +91 9176125528, +91 99417 34839
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2025 Elegant BIM Technologies. All rights reserved.
+  </footer>
+</body>
+</html>
